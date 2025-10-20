@@ -16,13 +16,15 @@ class Usuario(Base):
     nome = Column("nome", String)
     email = Column("email", String, nullable=False)
     senha = Column("senha", String)
+    telefone = Column("telefone", String)
     ativo = Column("ativo", Boolean)
     admin = Column("admin", Boolean, default=False)
 
-    def __init__(self, nome, email, senha, ativo=True, admin=False):
+    def __init__(self, nome, email, senha, telefone, ativo=True, admin=False):
         self.nome = nome
         self.email = email
         self.senha = senha
+        self.telefone = telefone
         self.ativo = ativo
         self.admin = admin
 

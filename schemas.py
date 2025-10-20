@@ -6,6 +6,7 @@ class UsuarioSchema(BaseModel):
     nome: str
     email: str
     senha: str
+    telefone: str
     ativo: Optional[bool]
     admin: Optional[bool]
 
