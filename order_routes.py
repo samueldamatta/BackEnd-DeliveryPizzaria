@@ -93,7 +93,7 @@ async def vizualizar_pedido(id_pedido: int, session: Session = Depends(pegar_ses
     pedido = session.query(Pedido).filter(Pedido.id == id_pedido).first()
     if not pedido:
         raise HTTPException(status_code=404, detail="Pedido não encontrado")
-    if not usuario.admin and usuario.id != pedido.usuario:
+    if not usuario.admin or usuario.id != pedido.usuario:
         raise HTTPException(status_code=401, detail="Você não tem permissão para ver este pedido")
     return {
             "quantidade_itens": len(pedido.itens),
