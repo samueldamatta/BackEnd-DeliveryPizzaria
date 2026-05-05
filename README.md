@@ -151,12 +151,19 @@ A API estará disponível em:
 ```
 DeliveryPizzaria/
 │
-├── main.py                 # Aplicação principal FastAPI
-├── models.py               # Modelos SQLAlchemy (tabelas do banco)
-├── schemas.py              # Schemas Pydantic (validação)
-├── auth_routes.py          # Rotas de autenticação
-├── order_routes.py         # Rotas de pedidos
-├── dependencies.py         # Dependências (sessão DB, verificação token)
+├── main.py                 # Entrada compatível para uvicorn main:app
+├── app/
+│   ├── core/               # Configurações, JWT e hash de senha
+│   ├── domain/             # Entidades, contratos e exceções
+│   ├── application/        # Casos de uso de auth e pedidos
+│   ├── infrastructure/     # SQLAlchemy, sessão, ORM e repositories
+│   └── presentation/       # Rotas FastAPI, schemas e dependencies
+├── tests/                  # Testes de integração da API
+├── models.py               # Fachada de compatibilidade
+├── schemas.py              # Fachada de compatibilidade
+├── auth_routes.py          # Fachada de compatibilidade
+├── order_routes.py         # Fachada de compatibilidade
+├── dependencies.py         # Fachada de compatibilidade
 ├── .env                    # Variáveis de ambiente (não versionar!)
 ├── requirements.txt        # Dependências do projeto
 ├── .gitignore             # Arquivos ignorados pelo Git
@@ -185,7 +192,7 @@ DeliveryPizzaria/
 | `POST` | `/pedidos/` | Criar novo pedido | Usuário |
 | `GET` | `/pedidos/` | Listar todos os pedidos | Admin |
 | `GET` | `/pedidos/listar/pedidos_usuario` | Listar pedidos do usuário logado | Usuário |
-| `GET` | `/pedidos/{id_pedido}` | Visualizar detalhes de um pedido | Dono/Admin |
+| `GET` | `/pedidos/({id_pedido})` | Visualizar detalhes de um pedido | Dono/Admin |
 | `PATCH` | `/pedidos/adicionar_item/{id_pedido}` | Adicionar item ao pedido | Dono/Admin |
 | `DELETE` | `/pedidos/{id_item_pedido}` | Remover item do pedido | Dono/Admin |
 | `PATCH` | `/pedidos/cancelar/{id_pedido}` | Cancelar pedido | Dono/Admin |
@@ -280,6 +287,12 @@ curl -X GET "http://127.0.0.1:8000/pedidos/" \
 ```
 
 ## 🧪 Testes
+
+Execute a suíte automatizada:
+
+```bash
+python -m pytest
+```
 
 ### Exemplo de fluxo completo:
 
