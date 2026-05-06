@@ -108,17 +108,19 @@ print(secrets.token_urlsafe(32))
 
 Execute o seguinte comando Python para criar as tabelas:
 
-```python
-python -c "from models import Base, db; Base.metadata.create_all(bind=db)"
+```bash
+python -c "from app.infrastructure.database.base import Base; from app.infrastructure.database.session import engine; from app.infrastructure.database import models; Base.metadata.create_all(bind=engine)"
 ```
 
 Ou crie um arquivo `create_db.py`:
 
 ```python
-from models import Base, db
+from app.infrastructure.database.base import Base
+from app.infrastructure.database.session import engine
+from app.infrastructure.database import models
 
 # Criar todas as tabelas
-Base.metadata.create_all(bind=db)
+Base.metadata.create_all(bind=engine)
 print("✅ Banco de dados criado com sucesso!")
 ```
 
@@ -132,13 +134,13 @@ python create_db.py
 ### Modo Desenvolvimento (com reload automático)
 
 ```bash
-uvicorn main:app --reload
+uvicorn app.main:app --reload
 ```
 
 ### Modo Produção
 
 ```bash
-uvicorn main:app --host 0.0.0.0 --port 8000
+uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
 A API estará disponível em:
@@ -151,7 +153,6 @@ A API estará disponível em:
 ```
 DeliveryPizzaria/
 │
-├── main.py                 # Entrada compatível para uvicorn main:app
 ├── app/
 │   ├── core/               # Configurações, JWT e hash de senha
 │   ├── domain/             # Entidades, contratos e exceções
@@ -159,11 +160,6 @@ DeliveryPizzaria/
 │   ├── infrastructure/     # SQLAlchemy, sessão, ORM e repositories
 │   └── presentation/       # Rotas FastAPI, schemas e dependencies
 ├── tests/                  # Testes de integração da API
-├── models.py               # Fachada de compatibilidade
-├── schemas.py              # Fachada de compatibilidade
-├── auth_routes.py          # Fachada de compatibilidade
-├── order_routes.py         # Fachada de compatibilidade
-├── dependencies.py         # Fachada de compatibilidade
 ├── .env                    # Variáveis de ambiente (não versionar!)
 ├── requirements.txt        # Dependências do projeto
 ├── .gitignore             # Arquivos ignorados pelo Git
